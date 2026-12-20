@@ -6,7 +6,13 @@
 <title>Missed Call Cost Calculator (free, open source)</title>
 <meta name="description" content="Free calculator that shows how much revenue a small business loses to unanswered phone calls each month and year.">
 <link rel="canonical" href="https://itsarman.dev/tools/missed-call-calculator/">
-<script>window.dataLayer=window.dataLayer||[];document.documentElement.classList.add('js');</script>
+<script>window.dataLayer=window.dataLayer||[];document.documentElement.classList.add('js');
+/* Shared copy helper: Clipboard API, then a textarea fallback, with a 1.2s guard in case the API hangs. */
+window.iaCopy=function(text,btn,selectEl){function legacy(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(btn&&btn.focus)btn.focus({preventScroll:true});return ok}
+function show(ok){if(!btn)return;var l=btn.querySelector('.copy-label')||btn;if(!btn.dataset.label)btn.dataset.label=l.textContent;clearTimeout(btn._t);btn.classList.toggle('is-copied',ok);btn.classList.toggle('is-failed',!ok);l.textContent=ok?'Copied':'Press Ctrl+C';if(!ok&&selectEl){selectEl.focus();if(selectEl.select)selectEl.select()}btn._t=setTimeout(function(){btn.classList.remove('is-copied','is-failed');l.textContent=btn.dataset.label},2200)}
+return new Promise(function(res){var fin=false;function done(ok){if(fin)return;fin=true;show(ok);res(ok)}if(navigator.clipboard&&window.isSecureContext){var g=setTimeout(function(){done(legacy())},1200);navigator.clipboard.writeText(text).then(function(){clearTimeout(g);done(true)},function(){clearTimeout(g);done(legacy())})}else done(legacy())})};
+window.iaCopyBtn=function(label,aria){var b=document.createElement('button');b.type='button';b.className='copy-btn';if(aria)b.setAttribute('aria-label',aria);b.innerHTML='<svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-label"></span>';b.querySelector('.copy-label').textContent=label||'Copy';b.dataset.label=label||'Copy';return b};
+</script>
 <style>
 /* itsarman.dev — main stylesheet (inlined into <head> by functions.php for speed).
    Light by default, dark via [data-theme="dark"]. */
